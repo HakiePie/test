@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> ಗ್ಯಾಲರಿ- ಪಾಂಚಜನ್ಯ ಯಕ್ಷ ನಾಟ್ಯಾಲಯ</title>
+  <meta name="description"
+    content=" - Premier institute for Yakshagana, Bharatanatyam and classical arts, founded by Ashwath Manjanady in Mangalore.">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div id="page-loader">
+    <div class="loader-mask"></div>
+  </div>
+  <div id="scroll-progress"></div>
+  <canvas id="particles-bg"></canvas>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Panchajanya Yaksha Natyalaya Logo" onerror="this.style.display='none'">
+        <span>ಸುಘೋಷ ಪಾಂಚಜನ್ಯ ಯಕ್ಷ ನಾಟ್ಯಾಲಯ</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="">ಹೋಮ್</a></li>
+        <li><a href="about.html" class="">ಮಾಹಿತಿ</a></li>
+        <li><a href="founder.html" class="">ಸಂಪರ್ಕಿಸಿ</a></li>
+        <li><a href="classes.html" class="">ತರಗತಿಗಳು</a></li>
+        <li><a href="teachers.html" class="">ಶಿಕ್ಷಕರು</a></li>
+        <li><a href="gallery.html" class="active">ಗ್ಯಾಲರಿ</a></li>
+        <li><a href="youtube.html" class="">ಯೂಟ್ಯೂಬ್</a></li>
+        <li><a href="contact.html" class="">ಸಂಪರ್ಕಿಸಿ</a></li>
+        <li><a href="admin/login.php"><i class="fa-solid fa-lock"></i> Admin</a></li>
+      </ul>
+      <div class="nav-toggle"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <div class="info-bar">
+    <span><i class="fa-solid fa-clock"></i> <span id="live-clock"></span></span>
+  </div>
+
+  <section class="section" style="padding-top:140px;">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">ಗ್ಯಾಲರಿ</h2>
+      <p class="section-subtitle" data-aos="fade-up">ಪ್ರದರ್ಶನಗಳು, ತರಗತಿಗಳು ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳಿಂದ ಸೆರೆಹಿಡಿಯಲಾದ ಕ್ಷಣಗಳು.
+      </p>
+
+      <div class="gallery-filters" style="margin-bottom: 25px;">
+        <button class="filter-btn active" data-cat="all" onclick="filterGallery('all')">All</button>
+        <button class="filter-btn" data-cat="classes" onclick="filterGallery('classes')">Classes (ತರಗತಿಗಳು)</button>
+        <button class="filter-btn" data-cat="instruments" onclick="filterGallery('instruments')">Instruments
+          (ವಾದ್ಯಗಳು)</button>
+        <button class="filter-btn" data-cat="makeup" onclick="filterGallery('makeup')">Makeup / Arts
+          (ಪ್ರಸಾಧನ/ಕಲೆ)</button>
+      </div>
+
+      <!-- Admin Add Image Button (hidden lock icon) -->
+      <div style="text-align: right; margin-bottom: 45px; padding-right: 10px;">
+        <button id="admin-lock-btn" onclick="openAddImageModal()" title="Admin Upload"
+          style="background: none; border: none; cursor: pointer; color: rgba(212,175,55,0.35); font-size: 1.1rem; padding: 6px; transition: color 0.3s;"
+          onmouseover="this.style.color='rgba(212,175,55,0.8)'" onmouseout="this.style.color='rgba(212,175,55,0.35)'">
+          <i class="fa-solid fa-lock"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-4" id="gallery-grid">
+        <!-- Static Default Images -->
+        <div class="gallery-item" data-category="classes" data-title="ಯಕ್ಷಗಾನ ತರಗತಿ"
+          onclick="openMediaModal('images/yakshagana.jpg', 'image')">
+          <img src="images/yakshagana.jpg" alt="ಯಕ್ಷಗಾನ ತರಗತಿ">
+          <div class="gallery-overlay">
+            <h4 style="margin:0;color:var(--color-gold);">ಯಕ್ಷಗಾನ ತರಗತಿ</h4>
+            <p style="margin:4px 0 0;font-size:0.8rem;color:#ccc;">ತರಗತಿ भागಗಳು</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ಸುಘೋಷಪಾಂಚಜನ್ಯ ಯಕ್ಷ ನಾಟ್ಯಾಲಯ</h4>
+          <p style="color:#bbb;">ಸಂಸ್ಥಾಪಕ ಅಶ್ವಥ್ ಮಂಜನಾಡಿ ಅವರ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಯಕ್ಷಗಾನ ಮತ್ತು ಶಾಸ್ತ್ರೀಯ ಕರ್ನಾಟಕ ಕಲಾ
+            ಪ್ರಕಾರಗಳನ್ನು ಸಂರಕ್ಷಿಸುವುದು ಮತ್ತು ಉತ್ತೇಜಿಸುವುದು.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://youtube.com/@panchajanyayakshanatyalayamanj?si=dZKId_76Hfap5TJk" target="_blank"
+              rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>ಸಂಪರ್ಕಿಸಿ</h4>
+          <ul>
+            <li><i class="fa-solid fa-location-dot"></i> Mangalore, Karnataka</li>
+            <li><i class="fa-solid fa-phone"></i> +91 99999 99999</li>
+            <li><i class="fa-solid fa-envelope"></i> info@panchajanya.org</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2024 ಸುಘೋಷಪಾಂಚಜನ್ಯ ಯಕ್ಷ ನಾಟ್ಯಾಲಯ. ಅಶ್ವಥ್ ಮಂಜನಾಡಿ ಸ್ಥಾಪಿಸಿದರು. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/919999999999" target="_blank" rel="noopener">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <div class="pyn-modal" id="pyn-modal">
+    <div class="pyn-modal-content" id="pyn-modal-content">
+      <button class="pyn-modal-close" onclick="closeMediaModal()">&times;</button>
+    </div>
+  </div>
+
+  <!-- Admin Password Modal -->
+  <div class="pyn-modal" id="admin-password-modal">
+    <div class="pyn-modal-content"
+      style="width: 90%; max-width: 380px; padding: 35px 30px; position: relative; background: var(--color-grey); border: 2px solid var(--color-gold); border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.9); text-align: center;">
+      <div style="font-size: 2.5rem; color: var(--color-gold); margin-bottom: 12px;"><i
+          class="fa-solid fa-shield-halved"></i></div>
+      <h3 style="color: var(--color-gold); margin-bottom: 6px; font-family: var(--font-heading); font-size: 1.4rem;">
+        Admin Access</h3>
+      <p style="color: #aaa; font-size: 0.85rem; margin-bottom: 22px;">Enter admin password to upload images</p>
+      <div style="position: relative; margin-bottom: 8px;">
+        <input type="password" id="admin-password-input" class="form-control" placeholder="Enter password..."
+          style="padding-right: 44px; letter-spacing: 2px;" onkeydown="if(event.key==='Enter') verifyAdminPassword()">
+        <button type="button" onclick="togglePwdVisibility()" id="pwd-eye-btn"
+          style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--color-gold);cursor:pointer;font-size:1rem;padding:0;">
+          <i class="fa-solid fa-eye" id="pwd-eye-icon"></i>
+        </button>
+      </div>
+      <p id="admin-pwd-error" style="color:#ff5252;font-size:0.82rem;margin-bottom:14px;min-height:18px;"></p>
+      <div style="display:flex;gap:12px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="closePasswordModal()">Cancel</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="verifyAdminPassword()"><i class="fa-solid fa-unlock"
+            style="margin-right:6px;"></i>Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Image Modal -->
+  <div class="pyn-modal" id="add-image-modal">
+    <div class="pyn-modal-content glass-card"
+      style="width: 90%; max-width: 500px; padding: 30px; position: relative; background: var(--color-grey); border: 2px solid var(--color-gold); border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.8);">
+      <button class="pyn-modal-close"
+        style="top: -15px; right: -15px; color: var(--color-gold); font-size: 2rem; cursor: pointer; background:none; border:none;"
+        onclick="closeAddImageModal()">&times;</button>
+      <h3
+        style="color: var(--color-gold); margin-bottom: 20px; font-family: var(--font-heading); text-align: center; font-size: 1.5rem;">
+        ಹೊಸ ಚಿತ್ರ ಸೇರಿಸಿ / Add Image</h3>
+      <form id="add-image-form" onsubmit="handleNewImage(event)">
+        <div class="form-group">
+          <label style="color: var(--color-gold-light); font-weight: 500;">ಚಿತ್ರದ ಲಿಂಕ್ ಅಥವಾ ಅಪ್ಲೋಡ್ (Image Link or
+            File)</label>
+          <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+            <input type="text" id="img-url" class="form-control" placeholder="URL ಅಥವಾ ಕಡತ ಆರಿಸಿ..." style="flex: 1;">
+            <label class="btn btn-outline"
+              style="padding: 12px 18px; margin: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; cursor: pointer; border-radius: 10px;">
+              Upload
+              <input type="file" id="img-file" accept="image/*" style="display: none;"
+                onchange="handleImgPreview(event)">
+            </label>
+          </div>
+          <div id="img-preview-container"
+            style="display: none; text-align: center; margin-bottom: 15px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px;">
+            <p style="font-size: 0.8rem; color: #888; margin-bottom: 5px;">ಚಿತ್ರದ ಮುನ್ನೋಟ / Preview:</p>
+            <img id="img-preview" src="" alt="Preview"
+              style="max-height: 120px; max-width: 100%; border-radius: 8px; border: 1px solid var(--color-gold); margin: 0 auto;">
+          </div>
+        </div>
+        <div class="form-group">
+          <label style="color: var(--color-gold-light); font-weight: 500;">ಶೀರ್ಷಿಕೆ (Title)</label>
+          <input type="text" id="img-title" class="form-control" placeholder="ಉದಾ: ಯಕ್ಷಗಾನ ನೃತ್ಯ..." required>
+        </div>
+        <div class="form-group">
+          <label style="color: var(--color-gold-light); font-weight: 500;">ವಿವರಣೆ (Subtitle)</label>
+          <input type="text" id="img-desc" class="form-control" placeholder="ಉದಾ: ತರಗತಿ ಭಾಗಗಳು..." required>
+        </div>
+        <div class="form-group">
+          <label style="color: var(--color-gold-light); font-weight: 500;">ವರ್ಗ (Category)</label>
+          <select id="img-category" class="form-control"
+            style="background: var(--color-grey); color: var(--color-white); border: 1px solid rgba(212,175,55,0.3);">
+            <option value="classes">Classes (ತರಗತಿಗಳು)</option>
+            <option value="instruments">Instruments (ವಾದ್ಯಗಳು)</option>
+            <option value="makeup">Makeup / Arts (ಪ್ರಸಾಧನ/ಕಲೆ)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 15px; padding: 12px;">ಚಿತ್ರವನ್ನು
+          ಸೇರಿಸಿ / Add Image</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+    }
+
+    // Load custom images from localStorage on load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCustomImages();
+    });
+
+    const ADMIN_PASSWORD = 'yaksha7654321';
+
+    function openAddImageModal() {
+      // Check if already authenticated this session
+      if (sessionStorage.getItem('pyn_admin_auth') === '1') {
+        document.getElementById('add-image-modal').classList.add('show');
+      } else {
+        // Show password modal
+        document.getElementById('admin-password-input').value = '';
+        document.getElementById('admin-pwd-error').textContent = '';
+        document.getElementById('admin-password-modal').classList.add('show');
+        setTimeout(() => document.getElementById('admin-password-input').focus(), 200);
+      }
+    }
+
+    function closePasswordModal() {
+      document.getElementById('admin-password-modal').classList.remove('show');
+      document.getElementById('admin-password-input').value = '';
+      document.getElementById('admin-pwd-error').textContent = '';
+    }
+
+    function verifyAdminPassword() {
+      const inputPwd = document.getElementById('admin-password-input').value;
+      const errorEl = document.getElementById('admin-pwd-error');
+      if (inputPwd === ADMIN_PASSWORD) {
+        sessionStorage.setItem('pyn_admin_auth', '1');
+        closePasswordModal();
+        // Change lock icon to indicate admin mode
+        const lockBtn = document.getElementById('admin-lock-btn');
+        if (lockBtn) {
+          lockBtn.style.color = 'rgba(212,175,55,0.9)';
+          lockBtn.querySelector('i').className = 'fa-solid fa-lock-open';
+          lockBtn.title = 'Admin (Logged in) — Click to Add Image';
+        }
+        document.getElementById('add-image-modal').classList.add('show');
+      } else {
+        errorEl.textContent = '❌ Incorrect password. Please try again.';
+        const input = document.getElementById('admin-password-input');
+        input.style.borderColor = '#ff5252';
+        setTimeout(() => { input.style.borderColor = ''; }, 1500);
+      }
+    }
+
+    function togglePwdVisibility() {
+      const input = document.getElementById('admin-password-input');
+      const icon = document.getElementById('pwd-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-solid fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-solid fa-eye';
+      }
+    }
+
+    function closeAddImageModal() {
+      document.getElementById('add-image-modal').classList.remove('show');
+      document.getElementById('add-image-form').reset();
+      document.getElementById('img-preview-container').style.display = 'none';
+      document.getElementById('img-preview').src = '';
+      uploadedBase64 = '';
+    }
+
+    let uploadedBase64 = '';
+
+    function handleImgPreview(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          uploadedBase64 = event.target.result;
+          document.getElementById('img-url').value = file.name;
+          const preview = document.getElementById('img-preview');
+          preview.src = uploadedBase64;
+          document.getElementById('img-preview-container').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function handleNewImage(e) {
+      e.preventDefault();
+
+      const urlInput = document.getElementById('img-url').value.trim();
+      const title = document.getElementById('img-title').value.trim();
+      const desc = document.getElementById('img-desc').value.trim();
+      const category = document.getElementById('img-category').value;
+
+      let src = urlInput;
+      // If a file was uploaded, use the base64 data
+      if (uploadedBase64 && urlInput.includes(document.getElementById('img-file').files[0]?.name)) {
+        src = uploadedBase64;
+      }
+
+      if (!src) {
+        alert('Please provide an image URL or upload a file.');
+        return;
+      }
+
+      const newImg = {
+        id: 'img_' + Date.now(),
+        src: src,
+        title: title,
+        desc: desc,
+        category: category
+      };
+
+      // Retrieve existing custom images
+      const customImages = JSON.parse(localStorage.getItem('pyn_gallery_images') || '[]');
+      customImages.push(newImg);
+      localStorage.setItem('pyn_gallery_images', JSON.stringify(customImages));
+
+      // Append to the DOM grid
+      appendGalleryItem(newImg);
+
+      // Reset and close
+      closeAddImageModal();
+
+      // Re-apply filter if needed
+      const activeFilter = document.querySelector('.filter-btn.active')?.dataset.cat || 'all';
+      filterGallery(activeFilter);
+    }
+
+    function appendGalleryItem(item) {
+      const grid = document.getElementById('gallery-grid');
+      const itemEl = document.createElement('div');
+      itemEl.className = 'gallery-item';
+      itemEl.dataset.category = item.category;
+      itemEl.dataset.title = item.title;
+      itemEl.id = item.id;
+
+      // Inline click to open media modal
+      itemEl.onclick = function () {
+        openMediaModal(item.src, 'image');
+      };
+
+      itemEl.innerHTML = `
+        <img src="${item.src}" alt="${item.title}" onerror="this.src='images/logo.png'">
+        <div class="gallery-overlay">
+          <h4 style="margin:0;color:var(--color-gold);">${item.title}</h4>
+          <p style="margin:4px 0 0;font-size:0.8rem;color:#ccc;">${item.desc}</p>
+        </div>
+        <div class="dots-menu">
+          <button class="dots-btn" onclick="toggleDotsMenu(event)">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </button>
+          <div class="dots-dropdown">
+            <button onclick="deleteCustomImage('${item.id}', event)">
+              <i class="fa-solid fa-trash-can" style="margin-right: 8px; color: #ff5252;"></i>Delete
+            </button>
+          </div>
+        </div>
+      `;
+
+      grid.appendChild(itemEl);
+    }
+
+    function loadCustomImages() {
+      const customImages = JSON.parse(localStorage.getItem('pyn_gallery_images') || '[]');
+      customImages.forEach(item => {
+        appendGalleryItem(item);
+      });
+    }
+
+    // Toggle dropdown function
+    function toggleDotsMenu(e) {
+      e.stopPropagation();
+      const btn = e.currentTarget;
+      const dropdown = btn.nextElementSibling;
+      document.querySelectorAll('.dots-dropdown').forEach(d => {
+        if (d !== dropdown) d.classList.remove('show');
+      });
+      dropdown.classList.toggle('show');
+    }
+
+    // Delete custom image function
+    function deleteCustomImage(id, e) {
+      e.stopPropagation();
+      if (confirm('Are you sure you want to delete this image?')) {
+        let customImages = JSON.parse(localStorage.getItem('pyn_gallery_images') || '[]');
+        customImages = customImages.filter(item => item.id !== id);
+        localStorage.setItem('pyn_gallery_images', JSON.stringify(customImages));
+
+        // Remove from DOM
+        const el = document.getElementById(id);
+        if (el) el.remove();
+      }
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>

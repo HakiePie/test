@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brochure - Panchajanya Yaksha Natyalaya</title>
+<meta name="description" content="Panchajanya Yaksha Natyalaya - Premier institute for Yakshagana, Bharatanatyam and classical arts, founded by Ashwath Manjanady in Mangalore.">
+<link rel="icon" href="images/logo.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="page-loader"><div class="loader-mask"></div></div>
+<div id="scroll-progress"></div>
+<canvas id="particles-bg"></canvas>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Panchajanya Yaksha Natyalaya Logo" onerror="this.style.display='none'">
+      <span>Panchajanya Yaksha Natyalaya</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="">Home</a></li>
+      <li><a href="about.html" class="">About</a></li>
+      <li><a href="founder.html" class="">Founder</a></li>
+      <li><a href="classes.html" class="">Classes</a></li>
+      <li><a href="teachers.html" class="">Teachers</a></li>
+      <li><a href="gallery.html" class="">Gallery</a></li>
+      <li><a href="youtube.html" class="">YouTube</a></li>
+      <li><a href="events.html" class="">Events</a></li>
+      <li><a href="contact.html" class="">Contact</a></li>
+      <li><a href="admin/login.php"><i class="fa-solid fa-lock"></i> Admin</a></li>
+    </ul>
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="info-bar">
+  <span><i class="fa-solid fa-clock"></i> <span id="live-clock"></span></span>
+  <span><i class="fa-solid fa-eye"></i> Visitors: <span id="visitor-count">—</span></span>
+  <span id="google_translate_element"></span>
+</div>
+
+<section class="section" style="padding-top:140px;">
+  <div class="container text-center">
+    <h2 class="section-title" data-aos="fade-up">Download Our Brochure</h2>
+    <p class="section-subtitle" data-aos="fade-up">Get all the details about our classes, fees, and schedules.</p>
+    <div class="glass-card" style="max-width:500px;margin:0 auto;" data-aos="zoom-in">
+      <i class="fa-solid fa-file-pdf" style="font-size:3.5rem;color:var(--color-gold);"></i>
+      <h4 class="mt-20">Panchajanya Yaksha Natyalaya - Brochure</h4>
+      <a href="assets/brochure.pdf" download class="btn btn-primary mt-20">Download PDF</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Panchajanya Yaksha Natyalaya</h4>
+        <p style="color:#bbb;">Preserving and promoting Yakshagana and classical Indian art forms under the guidance of Founder Ashwath Manjanady.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="youtube.html"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="classes.html">Classes</a></li>
+          <li><a href="teachers.html">Teachers</a></li>
+          <li><a href="events.html">Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="youtube.html">YouTube</a></li>
+          <li><a href="brochure.html">Brochure</a></li>
+          <li><a href="contact.html#register">Admission</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> Mangalore, Karnataka</li>
+          <li><i class="fa-solid fa-phone"></i> +91 99999 99999</li>
+          <li><i class="fa-solid fa-envelope"></i> info@panchajanya.org</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Panchajanya Yaksha Natyalaya. Founded by Ashwath Manjanady. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/919999999999" target="_blank" rel="noopener">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<div class="pyn-modal" id="pyn-modal">
+  <div class="pyn-modal-content" id="pyn-modal-content">
+    <button class="pyn-modal-close" onclick="closeMediaModal()">&times;</button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
